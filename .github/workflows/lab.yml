@@ -1,0 +1,78 @@
+name: lab
+
+on:
+  schedule:
+    - cron: "23 5 * * 6"      # 每周六取数、判定
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lab
+  cancel-in-progress: false
+
+env:
+  BOT: lab-bot@example.invalid
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -m pytest -q
+
+  # 默认不跑。在你自己的私有仓库里把变量 LAB_ENABLED 设为 true 才启用。
+  lab:
+    needs: test
+    if: vars.LAB_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 只允许在私有仓库运行(行情数据不宜公开转发)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api repos/${{ github.repository }} --jq .private)" = "true"
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -m pytest -q
+      - name: 还原被程序以外改动的账本
+        run: |
+          last=$(git log -1 --format=%H --author="$BOT" -- ledger)
+          if [ -n "$last" ] && ! git diff --quiet "$last" HEAD -- ledger; then
+            echo "::warning::有人改了 ledger/,已还原到程序上次写入的版本"
+            git rm -rq --cached ledger && rm -rf ledger
+            git checkout "$last" -- ledger
+          fi
+      - name: 取数
+        if: github.event_name != 'push'
+        timeout-minutes: 6
+        run: python -m lab fetch
+      - run: python -m lab intake
+      - run: python -m lab settle
+      - run: python -m lab report
+      - name: 提交结果
+        run: |
+          git config user.name trend-lab-bot
+          git config user.email "$BOT"
+          git add -A data ledger reports inbox
+          git diff --staged --quiet && exit 0
+          git commit -qm "lab: $(date -u +%F) ${{ github.event_name }}"
+          git push || { git pull --rebase -q && git push; }

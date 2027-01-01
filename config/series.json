@@ -1,0 +1,111 @@
+{
+ "_说明": "kind=macro 可用 level/change 规则;kind=price 是含股息、折成 SEK 的周线,只能用 change/relative。base=add 表示按差值算历史基率,mult 表示按比例算。",
+ "series": {
+  "us_core_cpi": {
+   "kind": "macro",
+   "src": "bls",
+   "code": "CUSR0000SA0L1E",
+   "freq": "m",
+   "base": "mult",
+   "name": "美国核心 CPI 指数"
+  },
+  "us_unemp": {
+   "kind": "macro",
+   "src": "bls",
+   "code": "LNS14000000",
+   "freq": "m",
+   "base": "add",
+   "name": "美国失业率 %"
+  },
+  "us_fed_upper": {
+   "kind": "macro",
+   "src": "nyfed",
+   "code": "targetRateTo",
+   "freq": "d",
+   "base": "add",
+   "name": "Fed 目标利率上限 %"
+  },
+  "us_10y": {
+   "kind": "macro",
+   "src": "treasury",
+   "code": "10y",
+   "freq": "d",
+   "base": "add",
+   "name": "美国 10 年期国债收益率 %"
+  },
+  "us_10y_real": {
+   "kind": "macro",
+   "src": "treasury",
+   "code": "10y_real",
+   "freq": "d",
+   "base": "add",
+   "name": "美国 10 年期实际利率 %"
+  },
+  "us_curve": {
+   "kind": "macro",
+   "src": "treasury",
+   "code": "10y-2y",
+   "freq": "d",
+   "base": "add",
+   "name": "美国 10 年减 2 年利差 %"
+  },
+  "brent": {
+   "kind": "macro",
+   "src": "future",
+   "code": "BZ=F",
+   "freq": "d",
+   "base": "mult",
+   "name": "Brent 原油近月期货 美元/桶"
+  },
+  "se_policy": {
+   "kind": "macro",
+   "src": "riksbank",
+   "code": "SECBREPOEFF",
+   "freq": "d",
+   "base": "add",
+   "name": "瑞典央行政策利率 %"
+  },
+  "eu_deposit": {
+   "kind": "macro",
+   "src": "ecb",
+   "code": "FM/D.U2.EUR.4F.KR.DFR.LEV",
+   "freq": "d",
+   "base": "add",
+   "name": "ECB 存款利率 %"
+  },
+  "usdsek": {
+   "kind": "macro",
+   "src": "riksbank",
+   "code": "SEKUSDPMI",
+   "freq": "d",
+   "base": "mult",
+   "name": "USD/SEK"
+  },
+  "eursek": {
+   "kind": "macro",
+   "src": "riksbank",
+   "code": "SEKEURPMI",
+   "freq": "d",
+   "base": "mult",
+   "name": "EUR/SEK"
+  },
+  "HYG": {
+   "kind": "price",
+   "src": "yahoo",
+   "code": "HYG",
+   "freq": "w",
+   "base": "mult",
+   "ccy": "USD",
+   "name": "美国高收益债 ETF(与 IEF 比较 = 信用压力)"
+  },
+  "IEF": {
+   "kind": "price",
+   "src": "yahoo",
+   "code": "IEF",
+   "freq": "w",
+   "base": "mult",
+   "ccy": "USD",
+   "name": "美国 7–10 年国债 ETF"
+  }
+ }
+}

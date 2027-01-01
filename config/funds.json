@@ -1,0 +1,21 @@
+{
+  "_说明": "研究候选池,不是推荐名单。benchmark 是所有基金和模拟组合的对照。增删基金改这里即可。",
+  "benchmark": "EUNL.DE",
+  "funds": {
+    "EUNL.DE": {"theme":"全球宽基","ccy":"EUR"},
+    "IS3N.DE": {"theme":"新兴市场宽基","ccy":"EUR"},
+    "0P0001ECQR.ST": {"theme":"全球宽基","ccy":"SEK"},
+    "XACT-NORDEN.ST": {"theme":"北欧宽基","ccy":"SEK"},
+    "XACTHDIV.ST": {"theme":"北欧高股息","ccy":"SEK"},
+    "0P00000LCG.ST": {"theme":"科技","ccy":"SEK"},
+    "QDVE.DE": {"theme":"美国信息技术","ccy":"EUR"},
+    "VVSM.DE": {"theme":"半导体","ccy":"EUR"},
+    "XAIX.DE": {"theme":"人工智能","ccy":"EUR"},
+    "2B76.DE": {"theme":"自动化与机器人","ccy":"EUR"},
+    "IQQH.DE": {"theme":"清洁能源","ccy":"EUR"},
+    "IQQI.DE": {"theme":"全球基础设施","ccy":"EUR"},
+    "QDVG.DE": {"theme":"医疗保健","ccy":"EUR"},
+    "DFEN.DE": {"theme":"国防","ccy":"EUR"},
+    "4GLD.DE": {"theme":"黄金","ccy":"EUR"}
+  }
+}

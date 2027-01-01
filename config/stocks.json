@@ -1,0 +1,15 @@
+{
+  "_说明": "示例名单,不是推荐,也不代表作者持有。tier 1 = 财报后触发辩论;tier 2 = 只取数。groups = 八成公司出了新财报就整组复审一次。换成你自己的。",
+  "stocks": {
+    "MSFT": {"tier": 1, "ccy": "USD", "bench": "^SP500TR"},
+    "ERIC-B.ST": {"tier": 1, "ccy": "SEK", "bench": "^OMXSBGI"},
+    "SKF-B.ST": {"tier": 2, "ccy": "SEK", "bench": "^OMXSBGI"},
+    "TELIA.ST": {"tier": 2, "ccy": "SEK", "bench": "^OMXSBGI"},
+    "ESSITY-B.ST": {"tier": 2, "ccy": "SEK", "bench": "^OMXSBGI"},
+    "HM-B.ST": {"tier": 2, "ccy": "SEK", "bench": "^OMXSBGI"},
+    "CSCO": {"tier": 2, "ccy": "USD", "bench": "^SP500TR"},
+    "CAT": {"tier": 2, "ccy": "USD", "bench": "^SP500TR"}
+  },
+  "groups": {"demo": ["ERIC-B.ST", "SKF-B.ST", "TELIA.ST", "ESSITY-B.ST", "HM-B.ST"]},
+  "benchmarks": {"^OMXSBGI": {"ccy": "SEK"}, "^SP500TR": {"ccy": "USD"}}
+}

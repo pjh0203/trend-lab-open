@@ -1,0 +1,31 @@
+{
+ "_说明": "过去 days 天内变动达到 move 就触发一次宏观突变复审;同一指标每个自然月最多一次。",
+ "shocks": {
+  "brent": {
+   "days": 60,
+   "move": 0.25,
+   "how": "pct"
+  },
+  "us_10y": {
+   "days": 60,
+   "move": 0.75,
+   "how": "abs"
+  },
+  "us_unemp": {
+   "days": 120,
+   "move": 0.5,
+   "how": "abs"
+  },
+  "usdsek": {
+   "days": 60,
+   "move": 0.08,
+   "how": "pct"
+  },
+  "HYG": {
+   "vs": "IEF",
+   "days": 60,
+   "move": 0.06,
+   "how": "pct"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "predictions": [
+  {
+   "line": "stock",
+   "trend": "机械需求见底",
+   "statement": "示例:CAT Q4 营业利润率 ≥17%",
+   "why": "示例文字",
+   "p": 0.52,
+   "roles": {
+    "bull": 0.55,
+    "bear": 0.5
+   },
+   "rule": {
+    "type": "report",
+    "ticker": "CAT",
+    "period": "2026-12-31",
+    "metric": "op_margin",
+    "op": ">=",
+    "value": 0.17
+   }
+  },
+  {
+   "line": "stock",
+   "trend": "机械需求见底",
+   "statement": "示例:若 ≥17%,财报后 60 天跑赢标普 500",
+   "why": "示例文字",
+   "p": 0.53,
+   "rule": {
+    "type": "reaction",
+    "when": {
+     "ticker": "CAT",
+     "period": "2026-12-31",
+     "metric": "op_margin",
+     "op": ">=",
+     "value": 0.17
+    },
+    "vs": "^SP500TR",
+    "days": 60,
+    "op": ">=",
+    "value": 0.0
+   }
+  },
+  {
+   "line": "stock",
+   "trend": "机械需求见底",
+   "statement": "示例:若 ≤17%,财报后 60 天跑输标普 500",
+   "why": "示例文字",
+   "p": 0.55,
+   "rule": {
+    "type": "reaction",
+    "when": {
+     "ticker": "CAT",
+     "period": "2026-12-31",
+     "metric": "op_margin",
+     "op": "<=",
+     "value": 0.17
+    },
+    "vs": "^SP500TR",
+    "days": 60,
+    "op": "<=",
+    "value": 0.0
+   }
+  },
+  {
+   "line": "stock",
+   "trend": "机械需求见底",
+   "statement": "示例:CAT 到 2027-09-30 跑赢标普 500",
+   "why": "示例文字",
+   "p": 0.48,
+   "due": "2027-09-30",
+   "rule": {
+    "type": "relative",
+    "series": "CAT",
+    "vs": "^SP500TR",
+    "op": ">=",
+    "value": 0.0
+   }
+  }
+ ],
+ "portfolios": []
+}
